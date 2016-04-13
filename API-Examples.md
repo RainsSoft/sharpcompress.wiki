@@ -7,7 +7,7 @@ using (Stream stream = File.OpenRead(@"C:\Code\sharpcompress.rar"))
 	{
 		if (!reader.Entry.IsDirectory)
 		{
-			Console.WriteLine(reader.Entry.FilePath);
+			Console.WriteLine(reader.Entry.Key);
 			reader.WriteEntryToDirectory(@"C:\temp", ExtractOptions.ExtractFullPath | ExtractOptions.Overwrite);
 		}
 	}
@@ -20,7 +20,7 @@ foreach (var entry in archive.Entries)
 {
 	if (!entry.IsDirectory)
 	{
-		Console.WriteLine(entry.FilePath);
+		Console.WriteLine(entry.Key);
 		entry.WriteToDirectory(@"C:\temp", ExtractOptions.ExtractFullPath | ExtractOptions.Overwrite);
 	}
 }
